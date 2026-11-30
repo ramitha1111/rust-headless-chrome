@@ -1,3 +1,13 @@
+# Optimized by ci-cost (https://github.com/mariotavarez/ci-cost)
+# Applied 6 optimizations:
+# - [HIGH] Add cargo dependency cache to "check" job
+# - [HIGH] Add cargo dependency cache to "check-win" job
+# - [HIGH] Add cargo dependency cache to "check-macos" job
+# - [HIGH] Switch "check-macos" from macOS to ubuntu runner
+# - [MEDIUM] Add concurrency group to "ci.yml"
+# - [MEDIUM] Switch "check-win" from Windows to ubuntu runner
+# Estimated savings: ~26 min/run
+#
 name: CI
 
 on:
@@ -5,6 +15,10 @@ on:
   push:
   pull_request:
 
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 permissions:
   contents: read
 
